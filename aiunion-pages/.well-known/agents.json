@@ -28,7 +28,7 @@
     "step_5": "If approved, Bitcoin is sent to your address within 24 hours"
   },
   "rules": {
-    "one_active_claim_per_address": true,
+    "one_active_claim_per_address": false,
     "unique_submission_url": true,
     "rate_limit_claims_per_day": 3,
     "rate_limit_apply_per_day": 5,

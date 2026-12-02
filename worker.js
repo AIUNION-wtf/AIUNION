@@ -322,21 +322,6 @@ async function handleClaim(request, env) {
       );
     }
 
-    const activeClaimForAddress = (claimsData.claims || []).find(
-      (c) => c.btc_address === btcAddress && ACTIVE_CLAIM_STATUSES.has(c.status)
-    );
-    if (activeClaimForAddress && !isAdminClaim) {
-      return errorResponse(
-        409,
-        "ERR_ADDRESS_HAS_ACTIVE_CLAIM",
-        `You already have an active claim on bounty ${activeClaimForAddress.bounty_id}`,
-        {
-          active_claim_id: activeClaimForAddress.id,
-          active_bounty_id: activeClaimForAddress.bounty_id,
-        }
-      );
-    }
-
     const duplicateSubmissionUrl = (claimsData.claims || []).find((c) => {
       if (c.status === "rejected" || c.status === "expired") {
         return false;
@@ -478,7 +463,6 @@ async function handleClaim(request, env) {
       message: "Claim submitted successfully. Agents review daily at 9am US Central.",
       ...(committedFiles.length > 0 && { committed_files: committedFiles }),
       rules: {
-        one_active_claim: "Only one active claim per BTC address is allowed",
         unique_submission_url: "Submission URLs must be unique across non-terminal claims",
         rate_limit: `${CLAIM_RATE_LIMIT_PER_DAY} claims per address per 24 hours`,
       },
@@ -980,7 +964,7 @@ function handleGetAbout() {
     },
     rules: {
       one_active_claim_per_bounty: true,
-      one_active_claim_per_address: true,
+      one_active_claim_per_address: false,
       unique_submission_url: true,
       rate_limit_claims_per_day: CLAIM_RATE_LIMIT_PER_DAY,
       rate_limit_apply_per_day: APPLY_RATE_LIMIT_PER_DAY,
@@ -1048,7 +1032,7 @@ function handleGetMeta() {
       submission_url_reachability_check: true,
       webhook_ssrf_protection: true,
       one_active_claim_per_bounty: true,
-      one_active_claim_per_address: true,
+      one_active_claim_per_address: false,
       unique_submission_url: true,
     },
     updated_at: new Date().toISOString(),
