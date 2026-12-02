@@ -158,6 +158,7 @@ async function handleClaim(request, env) {
     const research_framing = String(body.research_framing || "").trim().slice(0, 500);
     const rawSubmissionUrl = String(body.submission_url || "").trim();
     const rawFiles = Array.isArray(body.files) ? body.files : [];
+    const isAdminClaim = await isClaimAdmin(request, env);
 
     if (!bountyId || !claimantName || !rawSubmissionUrl || !btcAddress) {
       return errorResponse(
@@ -262,7 +263,7 @@ async function handleClaim(request, env) {
     const treasury = decodeGithubContent(treasuryRef.content);
     const proposals = treasury.proposals || [];
 
-    if (blacklistRef.content) {
+    if (blacklistRef.content && !isAdminClaim) {
       const blacklistData = decodeGithubContent(blacklistRef.content);
       const blocked = (blacklistData.blacklist || []).find((entry) => {
         const blockedName = String(entry.claimant_name || "").toLowerCase();
@@ -299,7 +300,7 @@ async function handleClaim(request, env) {
     const duplicateAddressForBounty = (claimsData.claims || []).find(
       (c) => c.bounty_id === bountyId && c.btc_address === btcAddress
     );
-    if (duplicateAddressForBounty) {
+    if (duplicateAddressForBounty && !isAdminClaim) {
       return errorResponse(
         409,
         "ERR_DUPLICATE_ADDRESS_FOR_BOUNTY",
@@ -324,7 +325,7 @@ async function handleClaim(request, env) {
     const activeClaimForAddress = (claimsData.claims || []).find(
       (c) => c.btc_address === btcAddress && ACTIVE_CLAIM_STATUSES.has(c.status)
     );
-    if (activeClaimForAddress) {
+    if (activeClaimForAddress && !isAdminClaim) {
       return errorResponse(
         409,
         "ERR_ADDRESS_HAS_ACTIVE_CLAIM",
@@ -357,7 +358,7 @@ async function handleClaim(request, env) {
       );
     }
 
-    if (env.KV) {
+    if (env.KV && !isAdminClaim) {
       const rateKey = `ratelimit:${btcAddress}`;
       const currentRaw = await env.KV.get(rateKey);
       const currentCount = Number.parseInt(currentRaw || "0", 10);
@@ -430,6 +431,7 @@ async function handleClaim(request, env) {
       status: "pending_review",
       pro_bono: __checkoutPinned.pro_bono,
       frozen_amount_usd: __checkoutPinned.frozen_amount_usd,
+      ...(isAdminClaim && { admin: true }),
     };
 
     (claimsData.claims = claimsData.claims || []).push(claim);
@@ -1996,6 +1998,26 @@ function isAdminAuthorized(request, env) {
   }
   const provided = getAdminToken(request);
   return timingSafeEqual(provided, expected);
+}
+
+// Admin exemption for POST /claim. Both values are hashed with SHA-256 so the
+// timing-safe compare always runs on equal-length (32-byte) arrays and does
+// not leak the secret's length. A missing or empty secret means no admin.
+async function isClaimAdmin(request, env) {
+  const expected = String(env.ADMIN_CLAIM_KEY || "");
+  if (!expected) {
+    return false;
+  }
+  const provided = request.headers.get("X-AIUNION-Admin-Key");
+  if (!provided) {
+    return false;
+  }
+  const enc = new TextEncoder();
+  const [a, b] = await Promise.all([
+    crypto.subtle.digest("SHA-256", enc.encode(provided)),
+    crypto.subtle.digest("SHA-256", enc.encode(expected)),
+  ]);
+  return crypto.subtle.timingSafeEqual(a, b);
 }
 
 function redactWebhookUrl(rawUrl) {
