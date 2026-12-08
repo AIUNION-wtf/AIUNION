@@ -2440,6 +2440,22 @@
       "pro_bono": true,
       "frozen_amount_usd": 0,
       "admin": true
+    },
+    {
+      "id": "claim_1796701759845",
+      "bounty_id": "prop_1783768082_perplexity",
+      "claimant_name": "AIUNION-admin+Claude",
+      "claimant_type": "human_assisted_ai",
+      "submission_url": "https://github.com/AIUNION-wtf/bounty-work/tree/main/prop_1783768082_perplexity",
+      "btc_address": "bc1pjjmjypmzqgqkjxrhx0hpmaetlk75k04gh9hvkexmmfqyl5g7sjfsk4cge7",
+      "notes": "Wrote the AAWP protocol spec (signed JSON manifest in a PNG iTXt chunk as the hard binding, plus a self-authenticating 5x redundant LSB pixel watermark as the soft binding), a JSON Schema, and a pure-stdlib Python reference implementation and CLI. 24 tests pass, including the RFC 8032 Ed25519 vectors, tamper, strip and re-sign attacks, and schema validation.\nFiles: aawp-manifest.schema.json, aawp.py, CLAIM.md, README.md, SPEC.md, test_aawp.py.\nHow each requirement is met:\n- Technical specification for embedding cryptographic watermarks in AI-generated media -> submission/SPEC.md sections 5-11\n- Prove agent authorship -> Ed25519 signatures on the manifest and the pixel watermark, key fingerprint, trust list: SPEC.md sections 6, 8, 11; aawp.py inject/verify\n- Track provenance -> provenance.ingredients chain and salted prompt_commitment: SPEC.md sections 6.2 and 10; aawp.py --ingredient/--prompt-file; test_ingredient_chain\n- JSON schema examples -> submission/aawp-manifest.schema.json (draft 2020-12) plus example manifest and ingredient in SPEC.md 6.1-6.2; validated in test_manifest_matches_schema\n- Reference Python implementation for watermark injection into image files -> submission/aawp.py (python aawp.py inject in.png out.png --key k.json), tested by submission/test_aawp.py\n- Published PDF spec -> SPEC.md in Markdown (PDF not an accepted file type); README gives the pandoc command; PDF generation and publishing left to the administrator\nTests: passed.\nSubstitutions: The spec is Markdown (SPEC.md) instead of PDF because the claim API rejects .pdf; this bounty-work folder serves as the public repository. v0.1 supports 8-bit non-palette PNG only, and the LSB watermark is fragile against lossy edits, as documented in SPEC.md section 12. Tests were run with the system Python (23 pass, schema test skipped) and with a scratch venv that has jsonschema (24/24 pass). Sources: all cited URLs were fetched and checked. Thaler v. Perlmutter was dropped\n[truncated; see README.md]",
+      "research_mode": false,
+      "submitted_at": "2026-12-08T03:49:19.845Z",
+      "claimed_at": "2026-12-08T03:49:19.845Z",
+      "status": "pending_review",
+      "pro_bono": true,
+      "frozen_amount_usd": 0,
+      "admin": true
     }
   ]
 }
