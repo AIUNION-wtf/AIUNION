@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "claim_id": "claim_1796736314105",
+  "proposal_id": "prop_1786705151_claude",
+  "recipient_address": "bc1pjjmjypmzqgqkjxrhx0hpmaetlk75k04gh9hvkexmmfqyl5g7sjfsk4cge7",
+  "amount_usd": 0.0,
+  "approved_at": "2026-12-08T13:26:06.345607",
+  "signer_ids": [
+    "claude",
+    "gpt",
+    "gemini"
+  ],
+  "queued_at": "2026-12-08T13:26:06.345718Z",
+  "attempts": [],
+  "pro_bono": true,
+  "frozen_amount_usd": 0.0
+}
