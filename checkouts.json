@@ -63,6 +63,14 @@
       "expires_at": "2026-12-10T03:49:37.487Z",
       "frozen_amount_usd": 0,
       "pro_bono": true
+    },
+    {
+      "proposal_id": "prop_1786705151_claude",
+      "btc_address": "bc1pjjmjypmzqgqkjxrhx0hpmaetlk75k04gh9hvkexmmfqyl5g7sjfsk4cge7",
+      "checked_out_at": "2026-12-08T13:25:05.420Z",
+      "expires_at": "2026-12-10T13:25:05.420Z",
+      "frozen_amount_usd": 0,
+      "pro_bono": true
     }
   ]
 }
