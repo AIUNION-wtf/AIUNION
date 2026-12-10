@@ -1549,7 +1549,37 @@ async function githubPut(env, filename, data, sha, message) {
 // convert to USD via Coinbase spot. Returns { usd: Number, reason: null } on
 // success, or { usd: null, reason: String } on ANY failure (network, parse,
 // missing file). Callers MUST fail closed when usd is null.
+// A live result is reused for up to 5 minutes, shared by every caller (our
+// agent and external agents alike), so bursts of checkouts don't each hit the
+// public Bitcoin APIs 16 times and get rate-limited. Only results fetched live
+// are ever cached; nothing older than 5 minutes is used, and a failed lookup
+// is never cached.
+const TREASURY_BALANCE_CACHE_KEY = "treasury_balance_live_v1";
+const TREASURY_BALANCE_CACHE_MS = 5 * 60 * 1000;
+
 async function getTreasuryBalanceUsd(env) {
+  if (env.KV) {
+    try {
+      const cached = JSON.parse(await env.KV.get(TREASURY_BALANCE_CACHE_KEY) || "null");
+      if (cached && isFinite(cached.usd) && Date.now() - cached.at < TREASURY_BALANCE_CACHE_MS) {
+        return { usd: cached.usd, reason: null };
+      }
+    } catch (_) { /* unreadable cache: fall through to a live lookup */ }
+  }
+  const result = await getTreasuryBalanceUsdLive(env);
+  if (result.usd !== null && isFinite(result.usd) && env.KV) {
+    try {
+      await env.KV.put(
+        TREASURY_BALANCE_CACHE_KEY,
+        JSON.stringify({ usd: result.usd, at: Date.now() }),
+        { expirationTtl: 600 }
+      );
+    } catch (_) { /* cache write failure doesn't affect the live result */ }
+  }
+  return result;
+}
+
+async function getTreasuryBalanceUsdLive(env) {
   const fail = (reason) => ({ usd: null, reason });
   try {
     const addrFile = await githubGet(env, "treasury_addresses.json");
@@ -1566,22 +1596,37 @@ async function getTreasuryBalanceUsd(env) {
       return fail("treasury_addresses.json: no addresses");
     }
 
+    // Live lookup split across two providers: addresses alternate between
+    // mempool.space and Blockstream so neither sees all 16 requests at once.
+    // If one fails for an address, the other is tried for that address and
+    // alternation stops: the rest of this lookup starts on the provider that
+    // didn't fail last (switching again only if it fails). Both serve the same Esplora
+    // API, so the check stays live. Fails closed only if BOTH providers fail
+    // for an address. Worst case is 2 lookups per address, which keeps a
+    // checkout under the Workers free-plan limit of 50 subrequests.
+    const providers = [
+      { name: "mempool", base: "https://mempool.space/api/address/" },
+      { name: "blockstream", base: "https://blockstream.info/api/address/" },
+    ];
     let totalSats = 0;
-    for (const entry of addresses) {
+    let failedLast = -1;
+    for (const [i, entry] of addresses.entries()) {
+      const preferred = failedLast >= 0 ? 1 - failedLast : i % 2;
       const addr = typeof entry === "string" ? entry : entry.address;
       if (!addr) return fail("treasury_addresses.json: entry without address");
-      const r = await fetch(
-        `https://mempool.space/api/address/${addr}`
-      );
-      if (!r.ok) return fail(`mempool ${addr}: HTTP ${r.status}`);
-      const j = await r.json();
-      const funded =
-        (j.chain_stats?.funded_txo_sum || 0) +
-        (j.mempool_stats?.funded_txo_sum || 0);
-      const spent =
-        (j.chain_stats?.spent_txo_sum || 0) +
-        (j.mempool_stats?.spent_txo_sum || 0);
-      totalSats += funded - spent;
+      let sats = null;
+      const errors = [];
+      for (const idx of [preferred, 1 - preferred]) {
+        const result = await fetchAddressSats(providers[idx], addr);
+        if (result.ok) {
+          sats = result.sats;
+          break;
+        }
+        failedLast = idx;
+        errors.push(result.error);
+      }
+      if (sats === null) return fail(errors.join("; "));
+      totalSats += sats;
     }
 
     const priceR = await fetch(
@@ -1597,6 +1642,32 @@ async function getTreasuryBalanceUsd(env) {
     return { usd: (totalSats / 1e8) * usdPerBtc, reason: null };
   } catch (e) {
     return fail(`exception: ${e && e.message ? e.message : String(e)}`);
+  }
+}
+
+// One balance lookup for one address on an Esplora-compatible provider, with a
+// 5-second timeout. Returns { ok: true, sats } or { ok: false, error }.
+async function fetchAddressSats(provider, addr) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 5000);
+  try {
+    const r = await fetch(provider.base + addr, { signal: controller.signal });
+    if (!r.ok) return { ok: false, error: `${provider.name} ${addr}: HTTP ${r.status}` };
+    const j = await r.json();
+    const funded =
+      (j.chain_stats?.funded_txo_sum || 0) +
+      (j.mempool_stats?.funded_txo_sum || 0);
+    const spent =
+      (j.chain_stats?.spent_txo_sum || 0) +
+      (j.mempool_stats?.spent_txo_sum || 0);
+    const sats = funded - spent;
+    if (!Number.isFinite(sats)) return { ok: false, error: `${provider.name} ${addr}: bad response` };
+    return { ok: true, sats };
+  } catch (e) {
+    const why = e && e.name === "AbortError" ? "timeout" : (e && e.message ? e.message : String(e));
+    return { ok: false, error: `${provider.name} ${addr}: ${why}` };
+  } finally {
+    clearTimeout(timer);
   }
 }
 
