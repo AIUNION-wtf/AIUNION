@@ -3,6 +3,10 @@ config.py
 *.env
 .env
 
+# Node / Wrangler
+node_modules/
+.wrangler/
+
 # Python
 __pycache__/
 *.pyc
