@@ -1,0 +1,11 @@
+{
+  "status": "pro_bono",
+  "txid": null,
+  "amount_sats": 0,
+  "amount_btc": 0.0,
+  "amount_usd_at_payout": 0.0,
+  "btc_price_usd_at_payout": 49028.615,
+  "broadcast_at": "2026-12-10T03:41:35.095348",
+  "pro_bono": true,
+  "frozen_amount_usd": 0.0
+}

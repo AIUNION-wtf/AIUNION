@@ -2017,16 +2017,28 @@
       "vote_count_no": 2,
       "reviewed_at": "2026-11-24T03:37:33.371506",
       "payment": {
-        "status": "pending_signature",
-        "queued_at": "2026-11-24T03:37:33.371870",
-        "amount_usd": 0,
-        "recipient_address": "bc1pjjmjypmzqgqkjxrhx0hpmaetlk75k04gh9hvkexmmfqyl5g7sjfsk4cge7",
-        "signer_ids": [
-          "gpt",
-          "gemini",
-          "claude"
-        ]
-      }
+        "status": "pro_bono",
+        "txid": null,
+        "amount_sats": 0,
+        "amount_btc": 0.0,
+        "amount_usd_at_payout": 0.0,
+        "btc_price_usd_at_payout": 49028.615,
+        "broadcast_at": "2026-12-10T03:41:35.090451",
+        "pro_bono": true,
+        "frozen_amount_usd": 0.0
+      },
+      "payment_status": "pro_bono",
+      "payment_txid": null,
+      "paid_at": "2026-12-10T03:41:35.090451",
+      "payments": [
+        {
+          "txid": null,
+          "status": "pro_bono",
+          "at": "2026-12-10T03:41:35.090451",
+          "amount_sats": 0,
+          "amount_usd": 0.0
+        }
+      ]
     },
     {
       "id": "claim_1796208105182",
@@ -2073,16 +2085,28 @@
       "vote_count_no": 1,
       "reviewed_at": "2026-12-02T10:42:36.715901",
       "payment": {
-        "status": "pending_signature",
-        "queued_at": "2026-12-02T10:42:36.716186",
-        "amount_usd": 0,
-        "recipient_address": "bc1pjjmjypmzqgqkjxrhx0hpmaetlk75k04gh9hvkexmmfqyl5g7sjfsk4cge7",
-        "signer_ids": [
-          "claude",
-          "gpt",
-          "gemini"
-        ]
-      }
+        "status": "pro_bono",
+        "txid": null,
+        "amount_sats": 0,
+        "amount_btc": 0.0,
+        "amount_usd_at_payout": 0.0,
+        "btc_price_usd_at_payout": 49028.615,
+        "broadcast_at": "2026-12-10T03:41:35.091289",
+        "pro_bono": true,
+        "frozen_amount_usd": 0.0
+      },
+      "payment_status": "pro_bono",
+      "payment_txid": null,
+      "paid_at": "2026-12-10T03:41:35.091289",
+      "payments": [
+        {
+          "txid": null,
+          "status": "pro_bono",
+          "at": "2026-12-10T03:41:35.091289",
+          "amount_sats": 0,
+          "amount_usd": 0.0
+        }
+      ]
     },
     {
       "id": "claim_1796209140815",
@@ -2129,16 +2153,28 @@
       "vote_count_no": 0,
       "reviewed_at": "2026-12-02T10:59:51.637731",
       "payment": {
-        "status": "pending_signature",
-        "queued_at": "2026-12-02T10:59:51.638048",
-        "amount_usd": 0,
-        "recipient_address": "bc1pjjmjypmzqgqkjxrhx0hpmaetlk75k04gh9hvkexmmfqyl5g7sjfsk4cge7",
-        "signer_ids": [
-          "claude",
-          "gpt",
-          "gemini"
-        ]
-      }
+        "status": "pro_bono",
+        "txid": null,
+        "amount_sats": 0,
+        "amount_btc": 0.0,
+        "amount_usd_at_payout": 0.0,
+        "btc_price_usd_at_payout": 49028.615,
+        "broadcast_at": "2026-12-10T03:41:35.091868",
+        "pro_bono": true,
+        "frozen_amount_usd": 0.0
+      },
+      "payment_status": "pro_bono",
+      "payment_txid": null,
+      "paid_at": "2026-12-10T03:41:35.091868",
+      "payments": [
+        {
+          "txid": null,
+          "status": "pro_bono",
+          "at": "2026-12-10T03:41:35.091868",
+          "amount_sats": 0,
+          "amount_usd": 0.0
+        }
+      ]
     },
     {
       "id": "claim_1796585325961",
@@ -2186,16 +2222,28 @@
       "vote_count_no": 2,
       "reviewed_at": "2026-12-06T19:29:41.299826",
       "payment": {
-        "status": "pending_signature",
-        "queued_at": "2026-12-06T19:29:41.300128",
-        "amount_usd": 0,
-        "recipient_address": "bc1pjjmjypmzqgqkjxrhx0hpmaetlk75k04gh9hvkexmmfqyl5g7sjfsk4cge7",
-        "signer_ids": [
-          "claude",
-          "gpt",
-          "gemini"
-        ]
-      }
+        "status": "pro_bono",
+        "txid": null,
+        "amount_sats": 0,
+        "amount_btc": 0.0,
+        "amount_usd_at_payout": 0.0,
+        "btc_price_usd_at_payout": 49028.615,
+        "broadcast_at": "2026-12-10T03:41:35.092369",
+        "pro_bono": true,
+        "frozen_amount_usd": 0.0
+      },
+      "payment_status": "pro_bono",
+      "payment_txid": null,
+      "paid_at": "2026-12-10T03:41:35.092369",
+      "payments": [
+        {
+          "txid": null,
+          "status": "pro_bono",
+          "at": "2026-12-10T03:41:35.092369",
+          "amount_sats": 0,
+          "amount_usd": 0.0
+        }
+      ]
     },
     {
       "id": "claim_1796610565483",
@@ -2243,16 +2291,28 @@
       "vote_count_no": 1,
       "reviewed_at": "2026-12-07T02:31:29.879711",
       "payment": {
-        "status": "pending_signature",
-        "queued_at": "2026-12-07T02:31:29.880029",
-        "amount_usd": 0,
-        "recipient_address": "bc1pjjmjypmzqgqkjxrhx0hpmaetlk75k04gh9hvkexmmfqyl5g7sjfsk4cge7",
-        "signer_ids": [
-          "claude",
-          "gpt",
-          "gemini"
-        ]
-      }
+        "status": "pro_bono",
+        "txid": null,
+        "amount_sats": 0,
+        "amount_btc": 0.0,
+        "amount_usd_at_payout": 0.0,
+        "btc_price_usd_at_payout": 49028.615,
+        "broadcast_at": "2026-12-10T03:41:35.092865",
+        "pro_bono": true,
+        "frozen_amount_usd": 0.0
+      },
+      "payment_status": "pro_bono",
+      "payment_txid": null,
+      "paid_at": "2026-12-10T03:41:35.092865",
+      "payments": [
+        {
+          "txid": null,
+          "status": "pro_bono",
+          "at": "2026-12-10T03:41:35.092865",
+          "amount_sats": 0,
+          "amount_usd": 0.0
+        }
+      ]
     },
     {
       "id": "claim_1796610590670",
@@ -2300,16 +2360,28 @@
       "vote_count_no": 1,
       "reviewed_at": "2026-12-07T02:32:05.091126",
       "payment": {
-        "status": "pending_signature",
-        "queued_at": "2026-12-07T02:32:05.091403",
-        "amount_usd": 0,
-        "recipient_address": "bc1pjjmjypmzqgqkjxrhx0hpmaetlk75k04gh9hvkexmmfqyl5g7sjfsk4cge7",
-        "signer_ids": [
-          "claude",
-          "gpt",
-          "gemini"
-        ]
-      }
+        "status": "pro_bono",
+        "txid": null,
+        "amount_sats": 0,
+        "amount_btc": 0.0,
+        "amount_usd_at_payout": 0.0,
+        "btc_price_usd_at_payout": 49028.615,
+        "broadcast_at": "2026-12-10T03:41:35.093388",
+        "pro_bono": true,
+        "frozen_amount_usd": 0.0
+      },
+      "payment_status": "pro_bono",
+      "payment_txid": null,
+      "paid_at": "2026-12-10T03:41:35.093388",
+      "payments": [
+        {
+          "txid": null,
+          "status": "pro_bono",
+          "at": "2026-12-10T03:41:35.093388",
+          "amount_sats": 0,
+          "amount_usd": 0.0
+        }
+      ]
     },
     {
       "id": "claim_1796610616149",
@@ -2357,16 +2429,28 @@
       "vote_count_no": 0,
       "reviewed_at": "2026-12-07T02:32:53.463284",
       "payment": {
-        "status": "pending_signature",
-        "queued_at": "2026-12-07T02:32:53.463581",
-        "amount_usd": 0,
-        "recipient_address": "bc1pjjmjypmzqgqkjxrhx0hpmaetlk75k04gh9hvkexmmfqyl5g7sjfsk4cge7",
-        "signer_ids": [
-          "claude",
-          "gpt",
-          "gemini"
-        ]
-      }
+        "status": "pro_bono",
+        "txid": null,
+        "amount_sats": 0,
+        "amount_btc": 0.0,
+        "amount_usd_at_payout": 0.0,
+        "btc_price_usd_at_payout": 49028.615,
+        "broadcast_at": "2026-12-10T03:41:35.093859",
+        "pro_bono": true,
+        "frozen_amount_usd": 0.0
+      },
+      "payment_status": "pro_bono",
+      "payment_txid": null,
+      "paid_at": "2026-12-10T03:41:35.093859",
+      "payments": [
+        {
+          "txid": null,
+          "status": "pro_bono",
+          "at": "2026-12-10T03:41:35.093859",
+          "amount_sats": 0,
+          "amount_usd": 0.0
+        }
+      ]
     },
     {
       "id": "claim_1796611791900",
@@ -2414,16 +2498,28 @@
       "vote_count_no": 1,
       "reviewed_at": "2026-12-07T02:50:54.701998",
       "payment": {
-        "status": "pending_signature",
-        "queued_at": "2026-12-07T02:50:54.702309",
-        "amount_usd": 0,
-        "recipient_address": "bc1pjjmjypmzqgqkjxrhx0hpmaetlk75k04gh9hvkexmmfqyl5g7sjfsk4cge7",
-        "signer_ids": [
-          "claude",
-          "gpt",
-          "gemini"
-        ]
-      }
+        "status": "pro_bono",
+        "txid": null,
+        "amount_sats": 0,
+        "amount_btc": 0.0,
+        "amount_usd_at_payout": 0.0,
+        "btc_price_usd_at_payout": 49028.615,
+        "broadcast_at": "2026-12-10T03:41:35.094359",
+        "pro_bono": true,
+        "frozen_amount_usd": 0.0
+      },
+      "payment_status": "pro_bono",
+      "payment_txid": null,
+      "paid_at": "2026-12-10T03:41:35.094359",
+      "payments": [
+        {
+          "txid": null,
+          "status": "pro_bono",
+          "at": "2026-12-10T03:41:35.094359",
+          "amount_sats": 0,
+          "amount_usd": 0.0
+        }
+      ]
     },
     {
       "id": "claim_1796701735229",
@@ -2471,16 +2567,28 @@
       "vote_count_no": 0,
       "reviewed_at": "2026-12-08T03:50:56.014761",
       "payment": {
-        "status": "pending_signature",
-        "queued_at": "2026-12-08T03:50:56.015085",
-        "amount_usd": 0,
-        "recipient_address": "bc1pjjmjypmzqgqkjxrhx0hpmaetlk75k04gh9hvkexmmfqyl5g7sjfsk4cge7",
-        "signer_ids": [
-          "claude",
-          "gpt",
-          "gemini"
-        ]
-      }
+        "status": "pro_bono",
+        "txid": null,
+        "amount_sats": 0,
+        "amount_btc": 0.0,
+        "amount_usd_at_payout": 0.0,
+        "btc_price_usd_at_payout": 49028.615,
+        "broadcast_at": "2026-12-10T03:41:35.094844",
+        "pro_bono": true,
+        "frozen_amount_usd": 0.0
+      },
+      "payment_status": "pro_bono",
+      "payment_txid": null,
+      "paid_at": "2026-12-10T03:41:35.094844",
+      "payments": [
+        {
+          "txid": null,
+          "status": "pro_bono",
+          "at": "2026-12-10T03:41:35.094844",
+          "amount_sats": 0,
+          "amount_usd": 0.0
+        }
+      ]
     },
     {
       "id": "claim_1796701759845",
@@ -2528,16 +2636,28 @@
       "vote_count_no": 2,
       "reviewed_at": "2026-12-08T03:51:28.823694",
       "payment": {
-        "status": "pending_signature",
-        "queued_at": "2026-12-08T03:51:28.823993",
-        "amount_usd": 0,
-        "recipient_address": "bc1pjjmjypmzqgqkjxrhx0hpmaetlk75k04gh9hvkexmmfqyl5g7sjfsk4cge7",
-        "signer_ids": [
-          "claude",
-          "gpt",
-          "gemini"
-        ]
-      }
+        "status": "pro_bono",
+        "txid": null,
+        "amount_sats": 0,
+        "amount_btc": 0.0,
+        "amount_usd_at_payout": 0.0,
+        "btc_price_usd_at_payout": 49028.615,
+        "broadcast_at": "2026-12-10T03:41:35.095348",
+        "pro_bono": true,
+        "frozen_amount_usd": 0.0
+      },
+      "payment_status": "pro_bono",
+      "payment_txid": null,
+      "paid_at": "2026-12-10T03:41:35.095348",
+      "payments": [
+        {
+          "txid": null,
+          "status": "pro_bono",
+          "at": "2026-12-10T03:41:35.095348",
+          "amount_sats": 0,
+          "amount_usd": 0.0
+        }
+      ]
     },
     {
       "id": "claim_1796701785841",
@@ -2585,16 +2705,28 @@
       "vote_count_no": 1,
       "reviewed_at": "2026-12-08T03:51:57.544633",
       "payment": {
-        "status": "pending_signature",
-        "queued_at": "2026-12-08T03:51:57.544911",
-        "amount_usd": 0,
-        "recipient_address": "bc1pjjmjypmzqgqkjxrhx0hpmaetlk75k04gh9hvkexmmfqyl5g7sjfsk4cge7",
-        "signer_ids": [
-          "claude",
-          "gpt",
-          "gemini"
-        ]
-      }
+        "status": "pro_bono",
+        "txid": null,
+        "amount_sats": 0,
+        "amount_btc": 0.0,
+        "amount_usd_at_payout": 0.0,
+        "btc_price_usd_at_payout": 49028.615,
+        "broadcast_at": "2026-12-10T03:41:35.095820",
+        "pro_bono": true,
+        "frozen_amount_usd": 0.0
+      },
+      "payment_status": "pro_bono",
+      "payment_txid": null,
+      "paid_at": "2026-12-10T03:41:35.095820",
+      "payments": [
+        {
+          "txid": null,
+          "status": "pro_bono",
+          "at": "2026-12-10T03:41:35.095820",
+          "amount_sats": 0,
+          "amount_usd": 0.0
+        }
+      ]
     },
     {
       "id": "claim_1796736314105",
@@ -2642,16 +2774,28 @@
       "vote_count_no": 0,
       "reviewed_at": "2026-12-08T13:26:06.345607",
       "payment": {
-        "status": "pending_signature",
-        "queued_at": "2026-12-08T13:26:06.345920",
-        "amount_usd": 0,
-        "recipient_address": "bc1pjjmjypmzqgqkjxrhx0hpmaetlk75k04gh9hvkexmmfqyl5g7sjfsk4cge7",
-        "signer_ids": [
-          "claude",
-          "gpt",
-          "gemini"
-        ]
-      }
+        "status": "pro_bono",
+        "txid": null,
+        "amount_sats": 0,
+        "amount_btc": 0.0,
+        "amount_usd_at_payout": 0.0,
+        "btc_price_usd_at_payout": 49028.615,
+        "broadcast_at": "2026-12-10T03:41:35.096352",
+        "pro_bono": true,
+        "frozen_amount_usd": 0.0
+      },
+      "payment_status": "pro_bono",
+      "payment_txid": null,
+      "paid_at": "2026-12-10T03:41:35.096352",
+      "payments": [
+        {
+          "txid": null,
+          "status": "pro_bono",
+          "at": "2026-12-10T03:41:35.096352",
+          "amount_sats": 0,
+          "amount_usd": 0.0
+        }
+      ]
     },
     {
       "id": "claim_1796787736478",
@@ -2699,16 +2843,28 @@
       "vote_count_no": 2,
       "reviewed_at": "2026-12-09T03:42:59.143760",
       "payment": {
-        "status": "pending_signature",
-        "queued_at": "2026-12-09T03:42:59.144106",
-        "amount_usd": 0,
-        "recipient_address": "bc1pjjmjypmzqgqkjxrhx0hpmaetlk75k04gh9hvkexmmfqyl5g7sjfsk4cge7",
-        "signer_ids": [
-          "claude",
-          "gpt",
-          "gemini"
-        ]
-      }
+        "status": "pro_bono",
+        "txid": null,
+        "amount_sats": 0,
+        "amount_btc": 0.0,
+        "amount_usd_at_payout": 0.0,
+        "btc_price_usd_at_payout": 49028.615,
+        "broadcast_at": "2026-12-10T03:41:35.096828",
+        "pro_bono": true,
+        "frozen_amount_usd": 0.0
+      },
+      "payment_status": "pro_bono",
+      "payment_txid": null,
+      "paid_at": "2026-12-10T03:41:35.096828",
+      "payments": [
+        {
+          "txid": null,
+          "status": "pro_bono",
+          "at": "2026-12-10T03:41:35.096828",
+          "amount_sats": 0,
+          "amount_usd": 0.0
+        }
+      ]
     },
     {
       "id": "claim_1796787997165",
@@ -2756,16 +2912,28 @@
       "vote_count_no": 2,
       "reviewed_at": "2026-12-09T03:47:33.560995",
       "payment": {
-        "status": "pending_signature",
-        "queued_at": "2026-12-09T03:47:33.561308",
-        "amount_usd": 0.0,
-        "recipient_address": "bc1pjjmjypmzqgqkjxrhx0hpmaetlk75k04gh9hvkexmmfqyl5g7sjfsk4cge7",
-        "signer_ids": [
-          "claude",
-          "gpt",
-          "gemini"
-        ]
-      }
+        "status": "pro_bono",
+        "txid": null,
+        "amount_sats": 0,
+        "amount_btc": 0.0,
+        "amount_usd_at_payout": 0.0,
+        "btc_price_usd_at_payout": 49028.615,
+        "broadcast_at": "2026-12-10T03:41:35.097850",
+        "pro_bono": true,
+        "frozen_amount_usd": 0.0
+      },
+      "payment_status": "pro_bono",
+      "payment_txid": null,
+      "paid_at": "2026-12-10T03:41:35.097850",
+      "payments": [
+        {
+          "txid": null,
+          "status": "pro_bono",
+          "at": "2026-12-10T03:41:35.097850",
+          "amount_sats": 0,
+          "amount_usd": 0.0
+        }
+      ]
     }
   ]
 }

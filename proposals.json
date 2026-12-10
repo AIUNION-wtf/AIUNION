@@ -7717,7 +7717,9 @@
     "vote_count_yes": 3,
     "vote_count_no": 2,
     "checkout": null,
-    "payment_status": "pending_signature"
+    "payment_status": "pro_bono",
+    "payment_txid": null,
+    "paid_at": "2026-12-10T03:41:35.090451"
   },
   {
     "id": "prop_1774260081_gemini",
@@ -9967,7 +9969,9 @@
     "vote_count_no": 0,
     "auto_approved_by_ranking": true,
     "checkout": null,
-    "payment_status": "pending_signature"
+    "payment_status": "pro_bono",
+    "payment_txid": null,
+    "paid_at": "2026-12-10T03:41:35.091868"
   },
   {
     "id": "prop_1775223105_gpt",
@@ -16394,7 +16398,9 @@
     "vote_count_no": 0,
     "auto_approved_by_ranking": true,
     "checkout": null,
-    "payment_status": "pending_signature"
+    "payment_status": "pro_bono",
+    "payment_txid": null,
+    "paid_at": "2026-12-10T03:41:35.092369"
   },
   {
     "id": "prop_1777666593_gpt",
@@ -17604,7 +17610,9 @@
     "vote_count_yes": 5,
     "vote_count_no": 0,
     "auto_approved_by_ranking": true,
-    "payment_status": "pending_signature"
+    "payment_status": "pro_bono",
+    "payment_txid": null,
+    "paid_at": "2026-12-10T03:41:35.092865"
   },
   {
     "id": "prop_1778324411_gemini",
@@ -18361,7 +18369,9 @@
     },
     "vote_count_yes": 4,
     "vote_count_no": 1,
-    "payment_status": "pending_signature"
+    "payment_status": "pro_bono",
+    "payment_txid": null,
+    "paid_at": "2026-12-10T03:41:35.091289"
   },
   {
     "id": "prop_1778759724_gpt",
@@ -19924,7 +19934,9 @@
     "vote_count_yes": 5,
     "vote_count_no": 0,
     "auto_approved_by_ranking": true,
-    "payment_status": "pending_signature"
+    "payment_status": "pro_bono",
+    "payment_txid": null,
+    "paid_at": "2026-12-10T03:41:35.093388"
   },
   {
     "id": "prop_1779621580_gemini",
@@ -21554,7 +21566,9 @@
     "vote_count_yes": 5,
     "vote_count_no": 0,
     "auto_approved_by_ranking": true,
-    "payment_status": "pending_signature"
+    "payment_status": "pro_bono",
+    "payment_txid": null,
+    "paid_at": "2026-12-10T03:41:35.093859"
   },
   {
     "id": "prop_1780663291_gemini",
@@ -24955,7 +24969,9 @@
     "vote_count_yes": 5,
     "vote_count_no": 0,
     "auto_approved_by_ranking": true,
-    "payment_status": "pending_signature"
+    "payment_status": "pro_bono",
+    "payment_txid": null,
+    "paid_at": "2026-12-10T03:41:35.094359"
   },
   {
     "id": "prop_1782647296_gemini",
@@ -26333,7 +26349,9 @@
     "vote_count_yes": 5,
     "vote_count_no": 0,
     "auto_approved_by_ranking": true,
-    "payment_status": "pending_signature"
+    "payment_status": "pro_bono",
+    "payment_txid": null,
+    "paid_at": "2026-12-10T03:41:35.094844"
   },
   {
     "id": "prop_1783511296_claude",
@@ -26794,7 +26812,9 @@
     },
     "vote_count_yes": 3,
     "vote_count_no": 2,
-    "payment_status": "pending_signature"
+    "payment_status": "pro_bono",
+    "payment_txid": null,
+    "paid_at": "2026-12-10T03:41:35.095348"
   },
   {
     "id": "prop_1783854744_claude",
@@ -30919,7 +30939,9 @@
     },
     "vote_count_yes": 3,
     "vote_count_no": 2,
-    "payment_status": "pending_signature"
+    "payment_status": "pro_bono",
+    "payment_txid": null,
+    "paid_at": "2026-12-10T03:41:35.095820"
   },
   {
     "id": "prop_1786445532_gpt",
@@ -31412,7 +31434,9 @@
     },
     "vote_count_yes": 3,
     "vote_count_no": 2,
-    "payment_status": "pending_signature"
+    "payment_status": "pro_bono",
+    "payment_txid": null,
+    "paid_at": "2026-12-10T03:41:35.096352"
   },
   {
     "id": "prop_1786705153_gpt",
@@ -31873,7 +31897,9 @@
     },
     "vote_count_yes": 4,
     "vote_count_no": 1,
-    "payment_status": "pending_signature"
+    "payment_status": "pro_bono",
+    "payment_txid": null,
+    "paid_at": "2026-12-10T03:41:35.097850"
   },
   {
     "id": "prop_1786962842_gpt",
@@ -32793,7 +32819,9 @@
     "vote_count_yes": 5,
     "vote_count_no": 0,
     "auto_approved_by_ranking": true,
-    "payment_status": "pending_signature"
+    "payment_status": "pro_bono",
+    "payment_txid": null,
+    "paid_at": "2026-12-10T03:41:35.096828"
   },
   {
     "id": "prop_1787480808_gpt",
