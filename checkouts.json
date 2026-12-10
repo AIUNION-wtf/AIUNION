@@ -63,6 +63,14 @@
       "expires_at": "2026-12-12T03:47:13.430Z",
       "frozen_amount_usd": 0,
       "pro_bono": true
+    },
+    {
+      "proposal_id": "prop_1787567978_grok",
+      "btc_address": "bc1pjjmjypmzqgqkjxrhx0hpmaetlk75k04gh9hvkexmmfqyl5g7sjfsk4cge7",
+      "checked_out_at": "2026-12-10T03:47:32.276Z",
+      "expires_at": "2026-12-12T03:47:32.276Z",
+      "frozen_amount_usd": 0,
+      "pro_bono": true
     }
   ]
 }
