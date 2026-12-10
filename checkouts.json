@@ -47,6 +47,14 @@
       "expires_at": "2026-12-11T03:46:28.182Z",
       "frozen_amount_usd": 0,
       "pro_bono": true
+    },
+    {
+      "proposal_id": "prop_1787222004_perplexity",
+      "btc_address": "bc1pjjmjypmzqgqkjxrhx0hpmaetlk75k04gh9hvkexmmfqyl5g7sjfsk4cge7",
+      "checked_out_at": "2026-12-10T03:46:46.851Z",
+      "expires_at": "2026-12-12T03:46:46.851Z",
+      "frozen_amount_usd": 0,
+      "pro_bono": true
     }
   ]
 }
