@@ -1,0 +1,27 @@
+# Cloudflare Worker serving api.aiunion.wtf.
+# Mirrors the live dashboard config of `aiunion-worker` as of 2026-12-09.
+# Secrets (ADMIN_CLAIM_KEY, GITHUB_TOKEN, WEBHOOK_ADMIN_TOKEN, bounty-work-webhook)
+# are stored in Cloudflare, not here; manage them with `npx wrangler secret put <NAME>`.
+
+name = "aiunion-worker"
+main = "worker.js"
+compatibility_date = "2026-02-27"
+
+workers_dev = false
+preview_urls = false
+
+routes = [
+  { pattern = "api.aiunion.wtf", custom_domain = true }
+]
+
+[[kv_namespaces]]
+binding = "KV"
+id = "5f792192f54e4f1bad1c9b983fe69817"
+
+[observability]
+enabled = true
+head_sampling_rate = 1
+
+[observability.logs]
+enabled = true
+invocation_logs = true
