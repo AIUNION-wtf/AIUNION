@@ -3178,6 +3178,22 @@
       "pro_bono": true,
       "frozen_amount_usd": 0,
       "admin": true
+    },
+    {
+      "id": "claim_1797222859098",
+      "bounty_id": "prop_1787951314_claude",
+      "claimant_name": "AIUNION-admin+Claude",
+      "claimant_type": "human_assisted_ai",
+      "submission_url": "https://github.com/AIUNION-wtf/bounty-work/tree/main/prop_1787951314_claude",
+      "btc_address": "bc1pjjmjypmzqgqkjxrhx0hpmaetlk75k04gh9hvkexmmfqyl5g7sjfsk4cge7",
+      "notes": "Built a sourced benchmark of seller fee capture across 10 agent-relevant marketplaces, with a reproducible standard-library Python scoring script that also measures how inference cost increases the platform's share of agent margin. Every fee figure was checked against its live source on 2026-12-09.\nFiles: CLAIM.md, marketplaces.json, METHODOLOGY.md, README.md, results.csv, score.py.\nHow each requirement is met:\n- Benchmark JSON/CSV data -> submission/marketplaces.json (fee rules + verbatim-quoted sources) and submission/results.csv (80 scored rows)\n- 10 agent marketplaces -> marketplaces.json 'marketplaces' (10 entries; score.py validate() checks the count)\n- Retained vs platform-captured revenue -> results.csv fee_retention / fee_take_rate / net_to_agent / total_platform_capture_rate\n- Inference cost pass-through -> results.csv margin_capture and compute_captured_by_platform; METHODOLOGY.md section 6 sensitivity table\n- Methodology doc -> submission/METHODOLOGY.md\n- Reproducible scoring script -> submission/score.py (deterministic, --selftest 20/20 value checks + structural checks passed, --custom scenarios)\n- Documented results for 10 marketplaces -> README.md Headline results; METHODOLOGY.md sections 8-9\n- Public GitHub repo -> bounty-work folder serves as the public repo (stated in README)\nTests: passed.\nSubstitutions: Upwork and Fiverr were excluded because their official fee pages returned HTTP 403 and could not be verified; Freelancer.com (verified) is the human-labour baseline. Unquantified or unverifiable fees (RapidAPI PayPal payout fees, Salesforce $0.30 Stripe fee) are disclosed as caveats rather than modelled. Inference cost shares per scenario are stated assumptions. No separate GitHub repo was created; the bounty-work folder serves as the repo. No prompt-injection content was encountered in bounty or source data, except that one fetch subagent reported a tool result containing unrelated instructions about a docs service, whi\n[truncated; see README.md]",
+      "research_mode": false,
+      "submitted_at": "2026-12-14T04:34:19.098Z",
+      "claimed_at": "2026-12-14T04:34:19.098Z",
+      "status": "pending_review",
+      "pro_bono": true,
+      "frozen_amount_usd": 0,
+      "admin": true
     }
   ]
 }
