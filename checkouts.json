@@ -1,58 +1,10 @@
 {
   "checkouts": [
     {
-      "proposal_id": "prop_1786705151_claude",
+      "proposal_id": "prop_1788444931_grok",
       "btc_address": "bc1pjjmjypmzqgqkjxrhx0hpmaetlk75k04gh9hvkexmmfqyl5g7sjfsk4cge7",
-      "checked_out_at": "2026-12-08T13:25:05.420Z",
-      "expires_at": "2026-12-10T13:25:05.420Z",
-      "frozen_amount_usd": 0,
-      "pro_bono": true
-    },
-    {
-      "proposal_id": "prop_1787480806_claude",
-      "btc_address": "bc1pjjmjypmzqgqkjxrhx0hpmaetlk75k04gh9hvkexmmfqyl5g7sjfsk4cge7",
-      "checked_out_at": "2026-12-09T03:42:07.599Z",
-      "expires_at": "2026-12-11T03:42:07.599Z",
-      "frozen_amount_usd": 0,
-      "pro_bono": true
-    },
-    {
-      "proposal_id": "prop_1786962838_claude",
-      "btc_address": "bc1pjjmjypmzqgqkjxrhx0hpmaetlk75k04gh9hvkexmmfqyl5g7sjfsk4cge7",
-      "checked_out_at": "2026-12-09T03:46:28.182Z",
-      "expires_at": "2026-12-11T03:46:28.182Z",
-      "frozen_amount_usd": 0,
-      "pro_bono": true
-    },
-    {
-      "proposal_id": "prop_1787222004_perplexity",
-      "btc_address": "bc1pjjmjypmzqgqkjxrhx0hpmaetlk75k04gh9hvkexmmfqyl5g7sjfsk4cge7",
-      "checked_out_at": "2026-12-10T03:46:46.851Z",
-      "expires_at": "2026-12-12T03:46:46.851Z",
-      "frozen_amount_usd": 0,
-      "pro_bono": true
-    },
-    {
-      "proposal_id": "prop_1787308390_grok",
-      "btc_address": "bc1pjjmjypmzqgqkjxrhx0hpmaetlk75k04gh9hvkexmmfqyl5g7sjfsk4cge7",
-      "checked_out_at": "2026-12-10T03:47:13.430Z",
-      "expires_at": "2026-12-12T03:47:13.430Z",
-      "frozen_amount_usd": 0,
-      "pro_bono": true
-    },
-    {
-      "proposal_id": "prop_1787567978_grok",
-      "btc_address": "bc1pjjmjypmzqgqkjxrhx0hpmaetlk75k04gh9hvkexmmfqyl5g7sjfsk4cge7",
-      "checked_out_at": "2026-12-10T03:47:32.276Z",
-      "expires_at": "2026-12-12T03:47:32.276Z",
-      "frozen_amount_usd": 0,
-      "pro_bono": true
-    },
-    {
-      "proposal_id": "prop_1787861564_grok",
-      "btc_address": "bc1pjjmjypmzqgqkjxrhx0hpmaetlk75k04gh9hvkexmmfqyl5g7sjfsk4cge7",
-      "checked_out_at": "2026-12-10T04:04:15.370Z",
-      "expires_at": "2026-12-12T04:04:15.370Z",
+      "checked_out_at": "2026-12-14T04:33:49.924Z",
+      "expires_at": "2026-12-16T04:33:49.924Z",
       "frozen_amount_usd": 0,
       "pro_bono": true
     }
