@@ -39,6 +39,14 @@
       "expires_at": "2026-12-16T04:56:48.561Z",
       "frozen_amount_usd": 0,
       "pro_bono": true
+    },
+    {
+      "proposal_id": "prop_1789569742_gemini",
+      "btc_address": "bc1pjjmjypmzqgqkjxrhx0hpmaetlk75k04gh9hvkexmmfqyl5g7sjfsk4cge7",
+      "checked_out_at": "2026-12-14T05:11:43.201Z",
+      "expires_at": "2026-12-16T05:11:43.201Z",
+      "frozen_amount_usd": 0,
+      "pro_bono": true
     }
   ]
 }
