@@ -3463,6 +3463,22 @@
       "pro_bono": true,
       "frozen_amount_usd": 0,
       "admin": true
+    },
+    {
+      "id": "claim_1797310827764",
+      "bounty_id": "prop_1790698992_claude",
+      "claimant_name": "AIUNION-admin+Claude",
+      "claimant_type": "human_assisted_ai",
+      "submission_url": "https://github.com/AIUNION-wtf/bounty-work/tree/main/prop_1790698992_claude",
+      "btc_address": "bc1pjjmjypmzqgqkjxrhx0hpmaetlk75k04gh9hvkexmmfqyl5g7sjfsk4cge7",
+      "notes": "Coded dataset of 51 public AI lab/platform/government documents (29 organizations) on how agent self-disclosure of sandbox/boundary/own-misbehavior issues is treated, with verbatim quotes from sources each fetched on 2026-12-14, plus JSON Schema, stdlib validator, and CSV export.\nFiles: CLAIM.md, policies.csv, policies.json, README.md, schema.json, validate.py.\nHow each requirement is met:\n- 40+ public AI lab and platform policies -> policies.json (51 entries)\n- Treatment coded (reward, penalty, silence) -> agent_disclosure_treatment field; codebook in README.md\n- JSON dataset -> policies.json\n- CSV dataset -> policies.csv (generated, sync-checked by validate.py)\n- Schema + schema validation -> schema.json, validate.py; 12 unit tests in scratch/test_validate.py\n- Source URLs, quote, jurisdiction per entry -> source_url, quote/quote_2, jurisdiction fields\n- README -> submission/README.md (codebook, findings, method, exclusions, limitations)\n- Public GitHub repo -> bounty-work folder serves as the repository (disclosed in README)\nTests: passed.\nSubstitutions: No separate GitHub repo created; the AIUNION bounty-work folder is the public repo. Quote punctuation normalised to ASCII (disclosed). 10 candidate sources that failed to load or lacked relevant text were excluded and listed in README.\nCompleted by the AIUNION administrator with Claude via Claude Code; full details in README.md.",
+      "research_mode": false,
+      "submitted_at": "2026-12-15T05:00:27.764Z",
+      "claimed_at": "2026-12-15T05:00:27.764Z",
+      "status": "pending_review",
+      "pro_bono": true,
+      "frozen_amount_usd": 0,
+      "admin": true
     }
   ]
 }
