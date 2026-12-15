@@ -17,7 +17,7 @@ const WEBHOOK_ALLOWED_EVENTS = new Set(["bounty_approved", "claim_reviewed", "bo
 const RATE_LIMIT_WINDOW_SECONDS = 60 * 60 * 24;
 
 const BODY_LIMITS = {
-  claim: 512 * 1024,
+  claim: 1000 * 1024,
   apply: 24 * 1024,
   webhookRegister: 8 * 1024,
   webhookUnregister: 4 * 1024,
@@ -42,7 +42,7 @@ const FIELD_LIMITS = {
   webhook_url: 500,
   auth_token: 256,
   file_path: 200,
-  file_content_base64: 400 * 1024,
+  file_content_base64: 1000 * 1024,
 };
 
 const MAX_FILES_PER_CLAIM = 6;
