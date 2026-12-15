@@ -59,6 +59,10 @@ const CHECKOUT_TTL_MS = CHECKOUT_TTL_HOURS * 60 * 60 * 1000;
 const TREASURY_PRO_BONO_THRESHOLD_USD = 10.0;
 
 export default {
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(refreshTreasuryBalance(env));
+  },
+
   async fetch(request, env) {
     if (request.method === "OPTIONS") {
       return new Response(null, { headers: CORS_HEADERS });
@@ -1549,37 +1553,70 @@ async function githubPut(env, filename, data, sha, message) {
 // convert to USD via Coinbase spot. Returns { usd: Number, reason: null } on
 // success, or { usd: null, reason: String } on ANY failure (network, parse,
 // missing file). Callers MUST fail closed when usd is null.
-// A live result is reused for up to 5 minutes, shared by every caller (our
-// agent and external agents alike), so bursts of checkouts don't each hit the
-// public Bitcoin APIs 16 times and get rate-limited. Only results fetched live
-// are ever cached; nothing older than 5 minutes is used, and a failed lookup
-// is never cached.
+// Treasury balance, shared by every caller (our agent and external agents).
+// Two sources keep it fresh:
+//  1. A Cron Trigger (see `scheduled` below and [triggers] in wrangler.toml)
+//     looks up all addresses every 10 minutes, slowly (about one per second),
+//     so the public Bitcoin APIs are much less likely to rate-limit it.
+//  2. Checkout itself: if the saved balance is over 5 minutes old, checkout
+//     tries a live lookup first.
+// If that live lookup fails, checkout uses the saved balance as long as it is
+// under 30 minutes old. Only balances fetched live are ever saved; a failed
+// lookup is never saved; nothing older than 30 minutes is ever used.
 const TREASURY_BALANCE_CACHE_KEY = "treasury_balance_live_v1";
-const TREASURY_BALANCE_CACHE_MS = 5 * 60 * 1000;
+const TREASURY_BALANCE_FRESH_MS = 5 * 60 * 1000;
+const TREASURY_BALANCE_MAX_AGE_MS = 30 * 60 * 1000;
+
+async function readSavedTreasuryBalance(env) {
+  if (!env.KV) return null;
+  try {
+    const saved = JSON.parse(await env.KV.get(TREASURY_BALANCE_CACHE_KEY) || "null");
+    if (saved && isFinite(saved.usd) && isFinite(saved.at)) return saved;
+  } catch (_) { /* unreadable: treat as missing */ }
+  return null;
+}
+
+async function saveTreasuryBalance(env, usd) {
+  if (!env.KV) return;
+  try {
+    await env.KV.put(
+      TREASURY_BALANCE_CACHE_KEY,
+      JSON.stringify({ usd, at: Date.now() }),
+      { expirationTtl: 60 * 60 }
+    );
+  } catch (_) { /* a failed save doesn't affect the live result */ }
+}
 
 async function getTreasuryBalanceUsd(env) {
-  if (env.KV) {
-    try {
-      const cached = JSON.parse(await env.KV.get(TREASURY_BALANCE_CACHE_KEY) || "null");
-      if (cached && isFinite(cached.usd) && Date.now() - cached.at < TREASURY_BALANCE_CACHE_MS) {
-        return { usd: cached.usd, reason: null };
-      }
-    } catch (_) { /* unreadable cache: fall through to a live lookup */ }
+  const saved = await readSavedTreasuryBalance(env);
+  const age = saved ? Date.now() - saved.at : Infinity;
+  if (age < TREASURY_BALANCE_FRESH_MS) {
+    return { usd: saved.usd, reason: null };
   }
   const result = await getTreasuryBalanceUsdLive(env);
-  if (result.usd !== null && isFinite(result.usd) && env.KV) {
-    try {
-      await env.KV.put(
-        TREASURY_BALANCE_CACHE_KEY,
-        JSON.stringify({ usd: result.usd, at: Date.now() }),
-        { expirationTtl: 600 }
-      );
-    } catch (_) { /* cache write failure doesn't affect the live result */ }
+  if (result.usd !== null && isFinite(result.usd)) {
+    await saveTreasuryBalance(env, result.usd);
+    return result;
+  }
+  if (age < TREASURY_BALANCE_MAX_AGE_MS) {
+    console.log(`treasury balance: live lookup failed (${result.reason}); using saved balance from ${Math.round(age / 1000)}s ago`);
+    return { usd: saved.usd, reason: null };
   }
   return result;
 }
 
-async function getTreasuryBalanceUsdLive(env) {
+// Cron Trigger: refresh the saved balance in the background, spacing lookups.
+async function refreshTreasuryBalance(env) {
+  const result = await getTreasuryBalanceUsdLive(env, { spacingMs: 1000 });
+  if (result.usd !== null && isFinite(result.usd)) {
+    await saveTreasuryBalance(env, result.usd);
+    console.log(`treasury balance refreshed: $${result.usd.toFixed(2)}`);
+  } else {
+    console.log(`treasury balance refresh failed: ${result.reason}`);
+  }
+}
+
+async function getTreasuryBalanceUsdLive(env, { spacingMs = 0 } = {}) {
   const fail = (reason) => ({ usd: null, reason });
   try {
     const addrFile = await githubGet(env, "treasury_addresses.json");
@@ -1611,6 +1648,7 @@ async function getTreasuryBalanceUsdLive(env) {
     let totalSats = 0;
     let failedLast = -1;
     for (const [i, entry] of addresses.entries()) {
+      if (spacingMs && i > 0) await new Promise((r) => setTimeout(r, spacingMs));
       const preferred = failedLast >= 0 ? 1 - failedLast : i % 2;
       const addr = typeof entry === "string" ? entry : entry.address;
       if (!addr) return fail("treasury_addresses.json: entry without address");
