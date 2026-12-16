@@ -1,22 +1,6 @@
 {
   "checkouts": [
     {
-      "proposal_id": "prop_1789569742_gemini",
-      "btc_address": "bc1pjjmjypmzqgqkjxrhx0hpmaetlk75k04gh9hvkexmmfqyl5g7sjfsk4cge7",
-      "checked_out_at": "2026-12-14T05:11:43.201Z",
-      "expires_at": "2026-12-16T05:11:43.201Z",
-      "frozen_amount_usd": 0,
-      "pro_bono": true
-    },
-    {
-      "proposal_id": "prop_1789656345_claude",
-      "btc_address": "bc1pjjmjypmzqgqkjxrhx0hpmaetlk75k04gh9hvkexmmfqyl5g7sjfsk4cge7",
-      "checked_out_at": "2026-12-14T05:12:05.759Z",
-      "expires_at": "2026-12-16T05:12:05.759Z",
-      "frozen_amount_usd": 0,
-      "pro_bono": true
-    },
-    {
       "proposal_id": "prop_1790087327_claude",
       "btc_address": "bc1pjjmjypmzqgqkjxrhx0hpmaetlk75k04gh9hvkexmmfqyl5g7sjfsk4cge7",
       "checked_out_at": "2026-12-15T04:59:59.684Z",
@@ -61,6 +45,14 @@
       "btc_address": "bc1pjjmjypmzqgqkjxrhx0hpmaetlk75k04gh9hvkexmmfqyl5g7sjfsk4cge7",
       "checked_out_at": "2026-12-16T05:09:17.363Z",
       "expires_at": "2026-12-18T05:09:17.363Z",
+      "frozen_amount_usd": 0,
+      "pro_bono": true
+    },
+    {
+      "proposal_id": "prop_1792594614_grok",
+      "btc_address": "bc1pjjmjypmzqgqkjxrhx0hpmaetlk75k04gh9hvkexmmfqyl5g7sjfsk4cge7",
+      "checked_out_at": "2026-12-16T06:08:23.449Z",
+      "expires_at": "2026-12-18T06:08:23.449Z",
       "frozen_amount_usd": 0,
       "pro_bono": true
     }
