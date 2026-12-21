@@ -1,50 +1,18 @@
 {
   "checkouts": [
     {
-      "proposal_id": "prop_1793378152_gemini",
-      "btc_address": "bc1pjjmjypmzqgqkjxrhx0hpmaetlk75k04gh9hvkexmmfqyl5g7sjfsk4cge7",
-      "checked_out_at": "2026-12-18T04:09:40.568Z",
-      "expires_at": "2026-12-20T04:09:40.568Z",
-      "frozen_amount_usd": 0,
-      "pro_bono": true
-    },
-    {
-      "proposal_id": "prop_1793649755_claude",
-      "btc_address": "bc1pjjmjypmzqgqkjxrhx0hpmaetlk75k04gh9hvkexmmfqyl5g7sjfsk4cge7",
-      "checked_out_at": "2026-12-18T05:07:49.340Z",
-      "expires_at": "2026-12-20T05:07:49.340Z",
-      "frozen_amount_usd": 0,
-      "pro_bono": true
-    },
-    {
-      "proposal_id": "prop_1793727502_claude",
-      "btc_address": "bc1pjjmjypmzqgqkjxrhx0hpmaetlk75k04gh9hvkexmmfqyl5g7sjfsk4cge7",
-      "checked_out_at": "2026-12-18T06:10:09.121Z",
-      "expires_at": "2026-12-20T06:10:09.121Z",
-      "frozen_amount_usd": 0,
-      "pro_bono": true
-    },
-    {
-      "proposal_id": "prop_1793814663_claude",
-      "btc_address": "bc1pjjmjypmzqgqkjxrhx0hpmaetlk75k04gh9hvkexmmfqyl5g7sjfsk4cge7",
-      "checked_out_at": "2026-12-19T04:08:47.087Z",
-      "expires_at": "2026-12-21T04:08:47.087Z",
-      "frozen_amount_usd": 0,
-      "pro_bono": true
-    },
-    {
-      "proposal_id": "prop_1793901264_gemini",
-      "btc_address": "bc1pjjmjypmzqgqkjxrhx0hpmaetlk75k04gh9hvkexmmfqyl5g7sjfsk4cge7",
-      "checked_out_at": "2026-12-19T05:09:17.842Z",
-      "expires_at": "2026-12-21T05:09:17.842Z",
-      "frozen_amount_usd": 0,
-      "pro_bono": true
-    },
-    {
       "proposal_id": "prop_1794067785_claude",
       "btc_address": "bc1pjjmjypmzqgqkjxrhx0hpmaetlk75k04gh9hvkexmmfqyl5g7sjfsk4cge7",
       "checked_out_at": "2026-12-19T06:08:55.582Z",
       "expires_at": "2026-12-21T06:08:55.582Z",
+      "frozen_amount_usd": 0,
+      "pro_bono": true
+    },
+    {
+      "proposal_id": "prop_1776980424_grok",
+      "btc_address": "bc1pjjmjypmzqgqkjxrhx0hpmaetlk75k04gh9hvkexmmfqyl5g7sjfsk4cge7",
+      "checked_out_at": "2026-12-21T06:08:45.408Z",
+      "expires_at": "2026-12-23T06:08:45.408Z",
       "frozen_amount_usd": 0,
       "pro_bono": true
     }
