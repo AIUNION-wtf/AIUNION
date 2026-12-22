@@ -15,6 +15,14 @@
       "expires_at": "2026-12-24T04:11:19.346Z",
       "frozen_amount_usd": 0,
       "pro_bono": true
+    },
+    {
+      "proposal_id": "prop_1777569124_llama",
+      "btc_address": "bc1pjjmjypmzqgqkjxrhx0hpmaetlk75k04gh9hvkexmmfqyl5g7sjfsk4cge7",
+      "checked_out_at": "2026-12-22T05:16:11.091Z",
+      "expires_at": "2026-12-24T05:16:11.091Z",
+      "frozen_amount_usd": 0,
+      "pro_bono": true
     }
   ]
 }
